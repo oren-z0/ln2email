@@ -156,7 +156,7 @@ export function MongoDBAdapter(
           { $set: user },
           { returnDocument: "after" },
         );
-        return from<AdapterUser>(result.value!);
+        return from<AdapterUser>(result!);
       } finally {
         db.close();
       }
@@ -187,7 +187,7 @@ export function MongoDBAdapter(
     async unlinkAccount(provider_providerAccountId: { provider: string; providerAccountId: string }) {
       const db = await createDb();
       try {
-        const { value: account } = await db.A.findOneAndDelete(provider_providerAccountId);
+        const account = await db.A.findOneAndDelete(provider_providerAccountId);
         return from<AdapterAccount>(account!);
       } finally {
         db.close();
@@ -230,7 +230,7 @@ export function MongoDBAdapter(
           { $set: session },
           { returnDocument: "after" },
         );
-        return from<AdapterSession>(result.value!);
+        return from<AdapterSession>(result!);
       } finally {
         db.close();
       }
@@ -238,7 +238,7 @@ export function MongoDBAdapter(
     async deleteSession(sessionToken: string) {
       const db = await createDb();
       try {
-        const { value: session } = await db.S.findOneAndDelete({
+        const session = await db.S.findOneAndDelete({
           sessionToken,
         });
         return from<AdapterSession>(session!);
@@ -258,7 +258,7 @@ export function MongoDBAdapter(
     async useVerificationToken(identifier_token: { identifier: string; token: string }) {
       const db = await createDb();
       try {
-        const { value: verificationToken } = await db.V.findOneAndDelete(identifier_token);
+        const verificationToken = await db.V.findOneAndDelete(identifier_token);
 
         if (!verificationToken) return null;
         // @ts-expect-error
